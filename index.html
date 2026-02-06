@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Week My GulabJamun</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(-45deg,#ff4e8a,#ff7eb3,#ff9a9e,#ffd1dc);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+header{
+    padding:100px 20px 60px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:90px;
+    letter-spacing:2px;
+    text-shadow:0 0 40px rgba(255,255,255,0.9);
+    animation: glow 2.5s ease-in-out infinite alternate;
+}
+
+p.tagline{
+    font-size:22px;
+    opacity:0.9;
+}
+
+.days{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:35px;
+    padding:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.18);
+    padding:45px;
+    border-radius:35px;
+    backdrop-filter: blur(18px);
+    transition:0.5s;
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+    cursor:pointer;
+    font-size:22px;
+}
+.card:hover{
+    transform:translateY(-14px) scale(1.1);
+    box-shadow:0 30px 70px rgba(0,0,0,0.5);
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    animation: fadeIn 0.6s ease;
+}
+.popup-content{
+    background:white;
+    color:black;
+    width:85%;
+    max-width:750px;
+    padding:35px;
+    border-radius:30px;
+    text-align:center;
+    position:relative;
+    animation: popupZoom 0.6s ease;
+}
+.popup img{ width:100%; border-radius:20px; margin-top:15px; }
+.close{
+    position:absolute;
+    right:20px;
+    top:10px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.album{
+    width:96%;
+    height:560px;
+    margin:90px auto;
+    overflow:hidden;
+    border-radius:45px;
+    box-shadow:0 40px 90px rgba(0,0,0,0.55);
+    position:relative;
+}
+.slider{ display:flex; height:100%; animation: slide 22s infinite ease-in-out; }
+.slider img{ width:100%; object-fit:cover; transform:scale(1.05); }
+
+.album::after{
+    content:"Our Love Memories ❤️";
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.4);
+    padding:12px 35px;
+    border-radius:40px;
+    font-size:28px;
+}
+
+.footer{ padding:60px; font-size:22px; }
+button{
+    padding:20px 55px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff2e63,#ff6a88);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 20px 45px rgba(0,0,0,0.45);
+    transition:0.3s;
+}
+button:hover{ transform:scale(1.15); }
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    color:#ff2e63;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:35px;
+    font-weight:bold;
+    cursor:pointer;
+    color:red;
+}
+
+.music{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:white;
+    padding:10px 15px;
+    border-radius:20px;
+    color:black;
+}
+
+@keyframes glow{ from{ text-shadow:0 0 20px white;} to{ text-shadow:0 0 60px white;} }
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+@keyframes popupZoom{ from{transform:scale(0.7);} to{transform:scale(1);} }
+@keyframes gradientBG{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;}}
+@keyframes slide{ 0%{transform:translateX(0);} 33%{transform:translateX(-100%);} 66%{transform:translateX(-200%);} 100%{transform:translateX(0);} }
+@keyframes float{ 0%{transform:translateY(0); opacity:1;} 100%{transform:translateY(-100vh); opacity:0;} }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>My Valentine Week My GulabJamun ❤️</h1>
+    <p class="tagline">Every moment with you feels magical</p>
+</header>
+
+<section class="days">
+    <div class="card" onclick="openPopup('Rose Day','Rose Day par naya rose dena zaroori nahi… kyunki meri life ka sabse beautiful rose toh already mere paas hai — tum.','photo4.jpeg')">🌹 Rose Day</div>
+    <div class="card" onclick="openPopup('Propose Day','Mujhe perfect love story nahi chahiye… bas tumhare saath lifetime wali story chahiye.','photo5.jpeg')">💍 Propose Day</div>
+    <div class="card" onclick="openPopup('Teddy Day','You are my cutest teddy my love','photo6.jpeg')">🧸 Teddy Day</div>
+    <div class="card" onclick="openPopup('Promise Day','I promise to always stay with you forever with you tujhe kabhi nhi choduga mera bachha','photo7.jpeg')">🤝 Promise Day</div>
+    <div class="card" onclick="openPopup('Hug Day','Your hug is my safest place','photo8.jpeg')">🤗 Hug Day</div>
+    <div class="card" onclick="openPopup('Kiss Day','One kiss makes my day perfect','photo9.jpeg')">💋 Kiss Day</div>
+    <div class="card" onclick="openPopup('Valentine\'s Day','You are my forever love Gulabjamun','photo10.jpeg')">❤️ Valentine's Day</div>
+</section>
+
+<div class="popup" id="popup" onclick="closePopup()">
+    <div class="popup-content" onclick="event.stopPropagation()">
+        <span class="close" onclick="closePopup()">×</span>
+        <h2 id="popupTitle"></h2>
+        <p id="popupQuote"></p>
+        <img id="popupImg">
+    </div>
+</div>
+
+
+<div class="album">
+    <div class="slider">
+        <img src="photo1.jpeg">
+        <img src="photo2.jpeg">
+        <img src="photo3.jpeg">
+    </div>
+</div>
+
+<div class="footer">
+    <button onclick="showLove()">Click For Surprise</button>
+    <p id="msg"></p>
+</div>
+
+<div class="music">
+   <audio id="bgMusic" autoplay loop muted>
+    <source src="a.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+
+<script>
+function showLove(){
+    document.getElementById('msg').innerHTML="I Love You Forever Mera GulabJamun ❤️";
+}
+function openPopup(title,quote,img){
+    document.getElementById('popup').style.display='flex';
+    document.getElementById('popupTitle').innerText=title;
+    document.getElementById('popupQuote').innerText=quote;
+    document.getElementById('popupImg').src=img;
+}
+function closePopup(){ document.getElementById('popup').style.display='none'; }
+setInterval(()=>{
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML='❤';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=Math.random()*20+15+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},500);
+function closePopup(){
+    document.getElementById('popup').style.display='none';
+}
+</script>
+<script>
+document.addEventListener("click", function(){
+    const music = document.getElementById("bgMusic");
+    music.muted = false;
+    music.play();
+},{ once:true });
+</script>
+
+
+</body>
+</html>
